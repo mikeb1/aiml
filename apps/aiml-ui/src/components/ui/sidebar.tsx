@@ -1,4 +1,4 @@
-import { Bot, DraftingCompass, Workflow } from "lucide-react";
+import { Bot, Building2, DraftingCompass, User, Workflow } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -22,6 +22,19 @@ const links = [
     url: "/agents",
     icon: Bot,
     enabled: false,
+  },
+];
+
+const crmLinks = [
+  {
+    name: "Contacts",
+    url: "/crm/contacts",
+    icon: User,
+  },
+  {
+    name: "Companies",
+    url: "/crm/companies",
+    icon: Building2,
   },
 ];
 
@@ -91,6 +104,42 @@ export const Sidebar = () => {
                   <p
                     className={cn(
                       "py-[0.38rem] text-aimll-6/60 group-hover:text-aiaiml6 transition-all  capitalize ",
+                      isActive ? "text-aimll-6" : ""
+                    )}
+                  >
+                    {link.name}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <p className="px-2 pb-1 text-xs text-aimll-6/40 uppercase tracking-wider">
+            CRM
+          </p>
+          <div className="flex flex-col gap-0.5">
+            {crmLinks.map((link) => {
+              const isActive = path.startsWith(link.url);
+              return (
+                <Link
+                  key={link.name}
+                  href={link.url}
+                  className={cn(
+                    "flex cursor-pointer w-full px-2 items-center focus-visible:outline-none transition-colors focus-visible:ring-1 focus-visible:ring-aimlorder-4 gap-3 rounded-xs group text-small hover:bg-aiaiml6/5",
+                    isActive ? "bg-aimll-6/5" : ""
+                  )}
+                >
+                  <link.icon
+                    className={cn(
+                      "w-[0.875rem] h-[0.875rem] text-aimll-3 group-hover:text-aiaiml6",
+                      isActive ? "text-aimll-6" : ""
+                    )}
+                  />
+                  <p
+                    className={cn(
+                      "py-[0.38rem] text-aimll-6/60 group-hover:text-aiaiml6 transition-all capitalize",
                       isActive ? "text-aimll-6" : ""
                     )}
                   >
